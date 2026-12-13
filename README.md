@@ -1,18 +1,10 @@
----
-title: CostProof
-emoji: 🧾
-colorFrom: yellow
-colorTo: gray
-sdk: docker
-app_port: 7860
-pinned: false
-license: mit
-short_description: An agent reads official pricing pages and proves what things cost.
----
-
 # CostProof
 
 **What does it actually cost?** Name something you are buying. CostProof searches the live web, reads the official pricing pages, sends an agent into the pages that need a real browser, captures a screenshot as a visual receipt, and starts a daily watcher so the answer stays current.
+
+**Live demo:** https://costproof.onrender.com
+
+![CostProof comparing Asana and ClickUp for a 5-person studio](docs/demo.png)
 
 Built for the TinyFish Ambassador Program with **five TinyFish endpoints**:
 
@@ -26,7 +18,7 @@ Built for the TinyFish Ambassador Program with **five TinyFish endpoints**:
 
 ## Why it is useful
 
-Most "cheap software" lists compare sticker prices that nobody pays. The real number depends on seats, contacts, billing period and hidden fees. CostProof normalizes plans to a monthly figure, estimates the cost at 10 users (or the smallest realistic tier for email tools), and shows the exact page it used. It also keeps watching, because pricing pages change quietly.
+Most "cheap software" lists compare sticker prices that nobody pays. The real number depends on seats, contacts, billing period and hidden fees. CostProof normalizes plans to a monthly figure, reads the team size from the question (5-person studio → 5 seats, team of 12 → 12), and shows the exact page it used. It also keeps watching, because pricing pages change quietly.
 
 Ask anything:
 
@@ -81,19 +73,26 @@ On Linux/macOS use `export` instead of `set`.
 
 ## Deploy
 
-The included `Dockerfile` runs the FastAPI app on port 7860, ready for Hugging Face Spaces (Docker SDK) or any container host. Set `TINYFISH_API_KEY` as a secret; never commit it.
+The included `Dockerfile` reads `PORT`, so it runs on Render, Railway, Fly.io or any container host.
+
+- Render: create a **Web Service** from the public GitHub repo, pick the **Free** instance, and set `TINYFISH_API_KEY` as an environment variable.
+- Free instances sleep after 15 idle minutes; `.github/workflows/keepalive.yml` pings `/api/health` every 10 minutes to keep the demo awake.
+
+Set the key as a secret; never commit it.
 
 ## Project layout
 
 ```
-app.py            FastAPI entry point, SSE stream, single-flight and IP guards
-core.py           Search -> Fetch -> Agent -> Browser -> Monitor pipeline
-ui/index.html     single-page UI
-ui/app.js         EventSource client and result renderer
-ui/styles.css     dark editorial design
-data/sample.json  precomputed live comparison (CRM for 10 people)
-static/shots/     browser screenshots (visual receipts)
-Dockerfile        container for Hugging Face Spaces
+app.py                     FastAPI entry point, SSE stream, single-flight and IP guards
+core.py                    Search -> Fetch -> Agent -> Browser -> Monitor pipeline
+ui/index.html              single-page UI
+ui/app.js                  EventSource client and result renderer
+ui/styles.css              dark editorial design
+data/sample.json           precomputed live comparison (CRM for 10 people)
+static/shots/              browser screenshots (visual receipts)
+docs/demo.png              product screenshot for this README
+Dockerfile                 PORT-aware container
+.github/workflows/         keepalive ping for the free instance
 ```
 
 ## Notes and limits
