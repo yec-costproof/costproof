@@ -99,16 +99,17 @@ function mountResult(data, options = {}) {
   ].filter(Boolean);
   $("#result-meta").textContent = bits.join(" · ");
 
-  renderBest(vendors);
-  renderVendors(vendors);
+  renderBest(vendors, data.seats);
+  renderVendors(vendors, data.seats);
   renderReceipt(data.screenshot);
   renderMonitor(data.monitor);
   renderErrors(data.errors || []);
 }
 
-function renderBest(vendors) {
+function renderBest(vendors, seats) {
+  seats = Number(seats) || 10;
   const candidates = vendors.filter((v) => v.at_usage !== null && v.at_usage !== undefined);
-  const basis = candidates.length ? "at 10 users / month" : "lowest entry price";
+  const basis = candidates.length ? `at ${seats} users / month` : "lowest entry price";
   const pool = candidates.length ? candidates : vendors.filter((v) => v.entry_price !== null && v.entry_price !== undefined);
   if (!pool.length) {
     bestEl.classList.add("hidden");
@@ -126,19 +127,21 @@ function renderBest(vendors) {
         <p class="best-sub">${esc(winner.entry_plan || "Entry plan")}${winner.entry_unit ? ` · ${esc(winner.entry_unit)}` : ""}</p>
       </div>
     </div>
-    <div class="best-price">${money(value) || "—"}<small> ${candidates.length ? "AT 10 USERS" : "ENTRY"}</small></div>
+    <div class="best-price">${money(value) || "—"}<small> ${candidates.length ? `AT ${seats} USERS` : "ENTRY"}</small></div>
   `;
 }
 
-function renderVendors(vendors) {
+function renderVendors(vendors, seats) {
+  seats = Number(seats) || 10;
   if (!vendors.length) {
     vendorsEl.innerHTML = `<div class="vendor-card"><p class="note">No official pricing page could be read for this query. Try naming the vendors directly.</p></div>`;
     return;
   }
-  vendorsEl.innerHTML = vendors.map(vendorCard).join("");
+  vendorsEl.innerHTML = vendors.map((v) => vendorCard(v, seats)).join("");
 }
 
-function vendorCard(v) {
+function vendorCard(v, seats) {
+  seats = Number(seats) || 10;
   const hasPlans = Array.isArray(v.plans) && v.plans.length > 0;
   const statusClass = hasPlans ? "live" : "partial";
   const statusLabel = hasPlans ? "PRICE FOUND" : "TEXT ONLY";
@@ -147,7 +150,7 @@ function vendorCard(v) {
   const plans = (v.plans || []).slice(0, 5).map((plan) => {
     const monthly = money(plan.monthly_usd);
     const unit = perLabel(plan.unit) || (plan.unit ? esc(plan.unit) : "");
-    const at = plan.at_usage && plan.at_usage !== plan.monthly_usd ? `<span class="plan-unit">${money(plan.at_usage)} at 10 users</span>` : "";
+    const at = plan.at_usage && plan.at_usage !== plan.monthly_usd ? `<span class="plan-unit">${money(plan.at_usage)} at ${seats} users</span>` : "";
     return `
       <div class="plan-row">
         <div>

@@ -423,7 +423,27 @@ AGENT_SCHEMA = {
 }
 
 
-def _agent_goal(query: str, page: dict) -> str:
+def parse_seats(query: str, default: int = 10) -> int:
+    """Read the team size the buyer mentions ('5-person studio', 'team of 12')."""
+    text = (query or "").lower()
+    patterns = (
+        r"(\d{1,4})\s*[-\s]?\s*(?:person|people|users?|seats?|employees?|staff|members?)",
+        r"team\s+of\s+(\d{1,4})",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, text)
+        if not match:
+            continue
+        try:
+            seats = int(match.group(1))
+        except (TypeError, ValueError):
+            continue
+        if 1 <= seats <= 5000:
+            return seats
+    return default
+
+
+def _agent_goal(query: str, page: dict, seats: int = 10) -> str:
     return (
         "You are on the official pricing page of a vendor a small business is considering. "
         f"The buyer is asking: '{query}'. "
@@ -436,8 +456,8 @@ def _agent_goal(query: str, page: dict) -> str:
         "(for example 'per user / month', 'per workspace / month', 'per 1,000 emails'), and a "
         "short note with the included limits. If the page has a contact, volume, or usage "
         "selector (dropdown, slider, calculator), set it to the smallest paid tier that fits a "
-        "10-person small business — for email tools use 500 contacts, for seat-based tools use "
-        "10 users — and say so in the note. Report the monthly price for that selected tier. "
+        f"{seats}-person small business — for email tools use 500 contacts, for seat-based tools use "
+        f"{seats} users — and say so in the note. Report the monthly price for that selected tier. "
         "Also list hidden or extra fees (setup, overage, minimum seats, annual-only billing), "
         "and whether a free tier exists. "
         "Only report prices that are visible on this page. Never invent a plan. If the page "
@@ -445,12 +465,12 @@ def _agent_goal(query: str, page: dict) -> str:
     )
 
 
-def run_agent(query: str, page: dict) -> dict:
+def run_agent(query: str, page: dict, seats: int = 10) -> dict:
     started = time.time()
     try:
         res = client().agent.run(
             url=page["final_url"] if page.get("final_url") else page["url"],
-            goal=_agent_goal(query, page),
+            goal=_agent_goal(query, page, seats),
             output_schema=AGENT_SCHEMA,
         )
         status = str(_get(res, "status", default=""))
@@ -489,7 +509,7 @@ def _num(value) -> float | None:
     return None
 
 
-def normalize_agent(query: str, page: dict, agent: dict) -> dict:
+def normalize_agent(query: str, page: dict, agent: dict, seats: int = 10) -> dict:
     raw = agent.get("result") or {}
     plans_in = raw.get("plans") if isinstance(raw.get("plans"), list) else []
     plans = []
@@ -510,7 +530,7 @@ def normalize_agent(query: str, page: dict, agent: dict) -> dict:
                 "annual_usd": annual,
                 "unit": unit[:80],
                 "notes": notes[:240],
-                "at_usage": _cost_at_usage(monthly, unit, 10),
+                "at_usage": _cost_at_usage(monthly, unit, seats),
             }
         )
 
@@ -713,6 +733,7 @@ def run_pipeline(query: str, region: str = "US", vendors: list[str] | None = Non
         raise ValueError("query is required")
 
     run_id = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + hashlib.md5((query + str(time.time())).encode()).hexdigest()[:5]
+    seats = parse_seats(query)
     key = _cache_key(query, region, vendors)
     cache = _load_json(CACHE_FILE, {})
     cached = cache.get(key)
@@ -720,6 +741,7 @@ def run_pipeline(query: str, region: str = "US", vendors: list[str] | None = Non
         result = cached["result"]
         result["cached"] = True
         result["run_id"] = run_id
+        result["seats"] = seats
         emit({"type": "stage", "stage": "cache", "status": "done", "message": "Replaying a comparison checked recently."})
         emit({"type": "done", "result": result})
         return result
@@ -746,6 +768,7 @@ def run_pipeline(query: str, region: str = "US", vendors: list[str] | None = Non
             "run_id": run_id,
             "query": query,
             "region": region,
+            "seats": seats,
             "vendors_requested": vendors,
             "vendors": [],
             "pages": [],
@@ -788,7 +811,7 @@ def run_pipeline(query: str, region: str = "US", vendors: list[str] | None = Non
     agent_results: dict[str, dict] = {}
 
     def work(page):
-        return page["url"], run_agent(query, page)
+        return page["url"], run_agent(query, page, seats)
 
     pool = concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(agent_targets)))
     futures = {pool.submit(work, page): page for page in agent_targets}
@@ -807,7 +830,7 @@ def run_pipeline(query: str, region: str = "US", vendors: list[str] | None = Non
     normalized: list[dict] = []
     for page in fetched:
         if page["url"] in agent_results:
-            vendor = normalize_agent(query, page, agent_results[page["url"]])
+            vendor = normalize_agent(query, page, agent_results[page["url"]], seats)
         else:
             vendor = heuristic_vendor(query, page)
         normalized.append(vendor)
@@ -854,6 +877,7 @@ def run_pipeline(query: str, region: str = "US", vendors: list[str] | None = Non
         "run_id": run_id,
         "query": query,
         "region": region,
+        "seats": seats,
         "vendors_requested": vendors,
         "vendors": vendors_sorted,
         "pages": [{"url": p.get("final_url") or p["url"], "title": p.get("title"), "score": p.get("score")} for p in pages],
