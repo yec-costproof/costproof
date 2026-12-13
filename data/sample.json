@@ -1,0 +1,193 @@
+{
+ "run_id": "20261212-192039-6fe21",
+ "query": "CRM for a 10-person team",
+ "region": "US",
+ "vendors_requested": [
+  "HubSpot",
+  "Pipedrive",
+  "Zoho"
+ ],
+ "vendors": [
+  {
+   "vendor": "Zoho",
+   "domain": "zoho.com",
+   "url": "https://www.zoho.com/crm/zohocrm-pricing.html",
+   "title": "Zoho CRM Pricing and Editions - Free for 3 users",
+   "plans": [
+    {
+     "name": "Free",
+     "monthly_usd": 0.0,
+     "annual_usd": 0.0,
+     "unit": "per 3 users",
+     "notes": "Forever free for up to 3 users. Includes contact management, follow-up reminders, workflow automation, up to 10 custom email templates, tasks/meetings/calls tracking, data import/export (10x/day), standard reports, 5,000 API calls/day, mobi",
+     "at_usage": 0.0
+    },
+    {
+     "name": "Standard",
+     "monthly_usd": 20.0,
+     "annual_usd": 14.0,
+     "unit": "per user / month",
+     "notes": "For 10-person team, monthly price would be US$200/mo or annual US$140/mo ($1,680/yr). Includes email integration & mass emails, built-in calling, multiple sales pipelines, calendar integration, forms data capture, sales forecasting, data en",
+     "at_usage": 200.0
+    },
+    {
+     "name": "Professional",
+     "monthly_usd": 35.0,
+     "annual_usd": 23.0,
+     "unit": "per user / month",
+     "notes": "For 10-person team, monthly price would be US$350/mo or annual US$230/mo ($2,760/yr). Includes all Standard features plus AI agents, build apps with Vibe, process management, inventory management, predictive intelligence, unlimited reports,",
+     "at_usage": 350.0
+    },
+    {
+     "name": "Enterprise",
+     "monthly_usd": 50.0,
+     "annual_usd": 40.0,
+     "unit": "per user / month",
+     "notes": "For 10-person team, monthly price would be US$500/mo or annual US$400/mo ($4,800/yr). Includes all Professional features plus multi-team management, reporting hierarchy, custom buttons and functions, extended field types, sequential data co",
+     "at_usage": 500.0
+    }
+   ],
+   "entry_price": 20.0,
+   "entry_plan": "Standard",
+   "entry_unit": "per user / month",
+   "at_usage": 200.0,
+   "hidden_fees": [
+    "Local taxes may apply (stated on page). No setup fees, overage charges, or minimum seat requirements explicitly mentioned for paid plans on this page."
+   ],
+   "free_tier": "Yes — Zoho CRM Free is forever free for up to 3 users.",
+   "source_note": "Prices extracted from Zoho CRM pricing page (US region) with Monthly and Annual billing; cross-sell plans for other Zoho products excluded.",
+   "signals": [],
+   "agent_status": "COMPLETED",
+   "agent_seconds": 143.2,
+   "agent_error": null,
+   "checked_at": "2026-12-13T01:25:10+00:00",
+   "source": "agent"
+  },
+  {
+   "vendor": "Pipedrive",
+   "domain": "pipedrive.com",
+   "url": "https://www.pipedrive.com/en/pricing",
+   "title": "CRM Pricing Plans | Affordable CRM Software Costs",
+   "plans": [
+    {
+     "name": "Lite",
+     "monthly_usd": 24.0,
+     "annual_usd": 14.0,
+     "unit": "per seat / month",
+     "notes": "Annual billing saves up to 42%: US$14/seat/month (US$168/seat/year). For a 10-person team: US$240/month (monthly billing) or US$140/month (annual billing). Seat-based tool; no contact/volume selector on page. 14-day free trial available; no",
+     "at_usage": 240.0
+    },
+    {
+     "name": "Growth",
+     "monthly_usd": 49.0,
+     "annual_usd": 39.0,
+     "unit": "per seat / month",
+     "notes": "Annual billing saves up to 42%: US$39/seat/month (US$468/seat/year). For a 10-person team: US$490/month (monthly billing) or US$390/month (annual billing). Seat-based tool; no contact/volume selector on page. 14-day free trial available; no",
+     "at_usage": 490.0
+    },
+    {
+     "name": "Premium",
+     "monthly_usd": 79.0,
+     "annual_usd": 59.0,
+     "unit": "per seat / month",
+     "notes": "Annual billing saves up to 42%: US$59/seat/month (US$708/seat/year). For a 10-person team: US$790/month (monthly billing) or US$590/month (annual billing). Seat-based tool; no contact/volume selector on page. 14-day free trial available; no",
+     "at_usage": 790.0
+    },
+    {
+     "name": "Ultimate",
+     "monthly_usd": 99.0,
+     "annual_usd": 79.0,
+     "unit": "per seat / month",
+     "notes": "Annual billing saves up to 42%: US$79/seat/month (US$948/seat/year). For a 10-person team: US$990/month (monthly billing) or US$790/month (annual billing). Seat-based tool; no contact/volume selector on page. 14-day free trial available; no",
+     "at_usage": 990.0
+    }
+   ],
+   "entry_price": 24.0,
+   "entry_plan": "Lite",
+   "entry_unit": "per seat / month",
+   "at_usage": 240.0,
+   "hidden_fees": [
+    "No setup fees listed. Pipedrive states 'no hidden costs' on the pricing page.",
+    "Implementation is free on plans over US$400/year (Lite annual $168, Growth annual $468, Premium annual $708, Ultimate annual $948 — so only Lite may incur imple",
+    "No minimum seats specified on the page.",
+    "No overage fees listed on the page.",
+    "Prices are VAT exclusive — VAT may apply depending on location.",
+    "Annual billing saves up to 42% vs monthly billing — annual-only discount is not a hidden fee but a billing option."
+   ],
+   "free_tier": "> No free plan. A 14-day free trial is available for all plans (no credit card required).",
+   "source_note": "No contact/volume/usage selector exists on the Pipedrive pricing page. Pipedrive is a seat-based CRM; pricing scales by number of users (seats). For a 10-person team, set 10 users. No hidden or extra fees are explicitly listed — Pipedrive s",
+   "signals": [
+    "Lite Focus on selling and let meeting intelligence handle the admin US$14 One payment of US$ 168 per seat/year Per seat per month, billed annually Free 14-day t",
+    "and let meeting intelligence handle the admin US$14 One payment of US$ 168 per seat/year Per seat per month, billed annually Free 14-day trial. No credit card required. K",
+    "Growth Automate emails and follow-ups so you can focus on closing US$39 One payment of US$ 468 per seat/year Per seat per month, billed annually Free 14-day t",
+    "ils and follow-ups so you can focus on closing US$39 One payment of US$ 468 per seat/year Per seat per month, billed annually Free 14-day trial. No credit card required. L",
+    "remium Drive success from lead to close with full-cycle sales tools US$59 One payment of US$ 708 per seat/year Per seat per month, billed annually Free 14-day t",
+    "from lead to close with full-cycle sales tools US$59 One payment of US$ 708 per seat/year Per seat per month, billed annually Free 14-day trial. No credit card required. G"
+   ],
+   "agent_status": "COMPLETED",
+   "agent_seconds": 69.8,
+   "agent_error": null,
+   "checked_at": "2026-12-13T01:25:10+00:00",
+   "source": "agent"
+  },
+  {
+   "vendor": "HubSpot",
+   "domain": "hubspot.com",
+   "url": "https://www.hubspot.com/pricing/crm",
+   "title": "",
+   "plans": [],
+   "entry_price": null,
+   "entry_plan": null,
+   "entry_unit": "",
+   "at_usage": null,
+   "hidden_fees": [],
+   "free_tier": "",
+   "source_note": "Pricing extracted from page text; agent pass skipped to control cost.",
+   "signals": [
+    "e foundational tools ## Free Foundational tools to get you started $0/mo Free for up to 2 users. No credit card required. Get started free Includes: Free Mark",
+    "ng, sales, service, content, and data management software Starts at $7/mo/seat $20/mo/seat Billing period Pay Monthly Commit monthly Pay Annually Best Value",
+    "ervice, content, and data management software Starts at $7/mo/seat $20/mo/seat Billing period Pay Monthly Commit monthly Pay Annually Best Value Talk to Sale",
+    "ble tax.   Marketing Hub   Free tools Get started free   Starter $7/mo     ---   ---   ---     Agent Hub         Agent Builder     Build and deploy custom age",
+    "tity         Sales Hub   Free tools Get started free   Starter $7/mo     ---   ---   ---     HubSpot mobile app         1-to-1 email   Includes HubSpot brand",
+    "tomation     Service Hub   Free tools Get started free   Starter $7/mo     ---   ---   ---     Live chat   Includes HubSpot branding   Remove HubSpot branding",
+    "tomation     Content Hub   Free tools Get started free   Starter $7/mo     ---   ---   ---     Agent Hub         Agent Builder     Build and deploy custom age",
+    "mendations.     Data Hub   Free tools Get started free   Starter $7/mo     ---   ---   ---     Agent Hub         Agent Builder     Build and deploy custom age"
+   ],
+   "agent_status": "SKIPPED",
+   "agent_seconds": null,
+   "agent_error": null,
+   "checked_at": "2026-12-13T01:25:10+00:00",
+   "source": "heuristic"
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.hubspot.com/pricing/crm",
+   "title": "Free Tools",
+   "score": 13.75
+  },
+  {
+   "url": "https://pipedrive.com/en/pricing",
+   "title": "CRM Pricing Plans | Affordable CRM Software Costs",
+   "score": 15.75
+  },
+  {
+   "url": "https://www.zoho.com/crm/zohocrm-pricing.html",
+   "title": "Zoho CRM Pricing and Editions - Free for 3 users",
+   "score": 12.75
+  }
+ ],
+ "monitor": {
+  "id": "424b0e5b-f063-442a-898d-4b5a37d99a53",
+  "vendor": "Zoho",
+  "domain": "zoho.com",
+  "url": "https://www.zoho.com/crm/zohocrm-pricing.html",
+  "cron": "0 9 * * *",
+  "created_at": "2026-12-13T01:26:30+00:00",
+  "status": "active"
+ },
+ "screenshot": "/static/shots/sample-zoho-com.png",
+ "errors": [],
+ "checked_at": "2026-12-13T01:26:30+00:00",
+ "cached": false
+}

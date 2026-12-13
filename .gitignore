@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+data/cache.json
+data/runs.json
+data/monitors.json
+data/usage.json
+data/test_run.json
+static/shots/test-*.png
+test_*.py
+*.log
