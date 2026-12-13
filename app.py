@@ -25,7 +25,7 @@ app.mount("/ui", StaticFiles(directory=UI_DIR), name="ui")
 _run_gate = threading.Lock()
 _ip_hits: dict[str, deque] = defaultdict(deque)
 _ip_lock = threading.Lock()
-IP_LIMIT = int(os.environ.get("COSTPROOF_IP_RUNS_PER_HOUR", "8"))
+IP_LIMIT = int(os.environ.get("COSTPROOF_IP_RUNS_PER_HOUR", "3"))
 IP_WINDOW = 3600.0
 
 SSE_HEADERS = {

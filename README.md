@@ -43,8 +43,8 @@ The UI streams each stage over Server-Sent Events, so the run is visible while i
 The demo runs on a prepaid TinyFish wallet, so the app protects it:
 
 - one live proof at a time;
-- a hard daily live-run cap (`COSTPROOF_DAILY_RUNS`, default 8);
-- a per-IP hourly cap (`COSTPROOF_IP_RUNS_PER_HOUR`, default 8);
+- a hard daily live-run cap (`COSTPROOF_DAILY_RUNS`, default 6);
+- a per-IP hourly cap (`COSTPROOF_IP_RUNS_PER_HOUR`, default 3);
 - at most 2 agent pages per run and 3 vendors per comparison;
 - 24-hour cache keyed by query, market and vendor list;
 - a precomputed sample so first-time visitors see a complete result instantly.

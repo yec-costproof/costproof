@@ -49,7 +49,8 @@ MAX_VENDORS = int(os.environ.get("COSTPROOF_MAX_VENDORS", "3"))
 MAX_AGENTS = int(os.environ.get("COSTPROOF_MAX_AGENTS", "2"))
 MAX_STORED_MONITORS = int(os.environ.get("COSTPROOF_MAX_MONITORS", "20"))
 AGENT_DEADLINE = int(os.environ.get("COSTPROOF_AGENT_DEADLINE", "300"))
-DAILY_LIVE_RUNS = int(os.environ.get("COSTPROOF_DAILY_RUNS", "8"))
+DAILY_LIVE_RUNS = int(os.environ.get("COSTPROOF_DAILY_RUNS", "6"))
+WALLET_FLOOR = float(os.environ.get("COSTPROOF_WALLET_FLOOR", "1.5"))
 
 BROWSER_BASE = "https://api.browser.tinyfish.ai"
 
@@ -105,6 +106,29 @@ def usage_today() -> dict:
     return {"date": today, "count": count, "limit": DAILY_LIVE_RUNS, "left": left}
 
 
+def _wallet_balance() -> float | None:
+    """Read the prepaid balance so the demo can stop before it runs dry.
+
+    Uses the public wallet endpoint with the server-side key. Any failure is
+    ignored: a monitoring blip must never take the demo down.
+    """
+    key = _api_key()
+    if not key:
+        return None
+    try:
+        import urllib.request
+
+        req = urllib.request.Request(
+            "https://agent.tinyfish.ai/v1/wallet",
+            headers={"X-API-Key": key, "Accept": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=6) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+        return float(payload.get("available_balance"))
+    except Exception:
+        return None
+
+
 def _reserve_live_run() -> int:
     """Count a live run against today's budget before spending anything.
 
@@ -119,6 +143,12 @@ def _reserve_live_run() -> int:
             raise RuntimeError(
                 "The live-run budget for today is spent. Every comparison already made still "
                 "replays from cache for free — try one of the examples, or come back tomorrow."
+            )
+        balance = _wallet_balance()
+        if balance is not None and balance < WALLET_FLOOR:
+            raise RuntimeError(
+                "The demo wallet is almost empty, so live runs are paused to keep cached "
+                "comparisons online. Try one of the examples; they replay for free."
             )
         data[today] = {"count": count + 1, "last_at": _now()}
         # Keep a week of counters, nothing else.
